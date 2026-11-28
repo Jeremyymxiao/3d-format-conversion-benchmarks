@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-28",
+  "converter": "https://3dconverter.org/convert/3mf-to-stl",
+  "chromium_version": "151.0.7922.34",
+  "encoding": "binary STL",
+  "cases": [
+    {
+      "fixture": "inch-box.3mf",
+      "sha256": "727d4ce3b99256a6319b18c094c556680d1badb57a9196c82a782ea4ad5072bd",
+      "scope": "full build",
+      "status": "passed",
+      "stl": {
+        "triangles": 12,
+        "dimensions_mm": [
+          25.4,
+          12.7,
+          6.35
+        ],
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "signed_volume_mm3": 2048.382908
+      }
+    },
+    {
+      "fixture": "open-box.3mf",
+      "sha256": "a87b56b1dca6eba03fe1cd7f2e294d6d54819869dc3b090f88afc5be450ddf37",
+      "scope": "full build",
+      "status": "warning",
+      "stl": {
+        "triangles": 11,
+        "dimensions_mm": [
+          12.0,
+          10.0,
+          8.0
+        ],
+        "boundary_edges": 3,
+        "non_manifold_edges": 0,
+        "signed_volume_mm3": null
+      }
+    },
+    {
+      "fixture": "required-extension.3mf",
+      "sha256": "909554e56c4296973740cbbea7bf668ba72e4ceb7bed9075303570382b34a10a",
+      "scope": "full build",
+      "status": "no_stl",
+      "stl": null,
+      "converter_message": "This 3MF requires unsupported extensions: example (https://example.org/3mf/benchmark/unknown-extension). Export a plain mesh 3MF or STL from the original application."
+    },
+    {
+      "fixture": "through-hole.3mf",
+      "sha256": "8c85ade44df0b20da581c02cd23368a7cf3fafb9daadd5cee375fa581208f899",
+      "scope": "full build",
+      "status": "passed",
+      "stl": {
+        "triangles": 32,
+        "dimensions_mm": [
+          12.0,
+          10.0,
+          8.0
+        ],
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "signed_volume_mm3": 912.0
+      },
+      "converter_message": "Negative parts removed 48 mm³ of material."
+    },
+    {
+      "fixture": "ripple-vase-set.3mf",
+      "sha256": "79bf3a7d508cec2996a8cd9b381427fb488f75249ea89d45fb8b718f1e76b78b",
+      "scope": "plate 1",
+      "status": "passed",
+      "stl": {
+        "triangles": 15744,
+        "dimensions_mm": [
+          83.018921,
+          83.018921,
+          132.0
+        ],
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "signed_volume_mm3": 71795.496715
+      }
+    },
+    {
+      "fixture": "ripple-vase-set.3mf",
+      "sha256": "79bf3a7d508cec2996a8cd9b381427fb488f75249ea89d45fb8b718f1e76b78b",
+      "scope": "plate 2",
+      "status": "passed",
+      "stl": {
+        "triangles": 31488,
+        "dimensions_mm": [
+          177.630493,
+          79.630463,
+          78.0
+        ],
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "signed_volume_mm3": 85808.423086
+      }
+    }
+  ]
+}
