@@ -1,4 +1,4 @@
-"""Read triangle count, bounding box, edges, and closed-mesh volume from binary STL."""
+"""Read dimensions, triangle and edge counts, and signed volume from binary STL."""
 
 import argparse
 import json
@@ -22,6 +22,7 @@ def inspect_stl(path):
     minimum = [math.inf] * 3
     maximum = [-math.inf] * 3
     edges = Counter()
+    degenerate_triangles = 0
     volumes = []
     for facet in FACET.iter_unpack(memoryview(data)[HEADER_SIZE:]):
         a, b, c = facet[3:6], facet[6:9], facet[9:12]
@@ -31,6 +32,12 @@ def inspect_stl(path):
             for axis, coordinate in enumerate(point):
                 minimum[axis] = min(minimum[axis], coordinate)
                 maximum[axis] = max(maximum[axis], coordinate)
+
+        abx, aby, abz = (b[i] - a[i] for i in range(3))
+        acx, acy, acz = (c[i] - a[i] for i in range(3))
+        cross = (aby * acz - abz * acy, abz * acx - abx * acz, abx * acy - aby * acx)
+        if cross == (0.0, 0.0, 0.0):
+            degenerate_triangles += 1
 
         for start, end in ((a, b), (b, c), (c, a)):
             edges[tuple(sorted((start, end)))] += 1
@@ -46,11 +53,13 @@ def inspect_stl(path):
     return {
         'triangles': count,
         'dimensions_mm': [round(maximum[i] - minimum[i], 6) for i in range(3)],
+        'degenerate_triangles': degenerate_triangles,
         'boundary_edges': boundary_edges,
         'non_manifold_edges': non_manifold_edges,
         'signed_volume_mm3': (
             round(math.fsum(volumes) / 6, 6)
-            if boundary_edges == non_manifold_edges == 0 else None
+            if degenerate_triangles == boundary_edges == non_manifold_edges == 0
+            else None
         ),
     }
 

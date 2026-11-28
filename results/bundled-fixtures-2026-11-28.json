@@ -16,6 +16,7 @@
           12.7,
           6.35
         ],
+        "degenerate_triangles": 0,
         "boundary_edges": 0,
         "non_manifold_edges": 0,
         "signed_volume_mm3": 2048.382908
@@ -33,6 +34,7 @@
           10.0,
           8.0
         ],
+        "degenerate_triangles": 0,
         "boundary_edges": 3,
         "non_manifold_edges": 0,
         "signed_volume_mm3": null
@@ -58,6 +60,7 @@
           10.0,
           8.0
         ],
+        "degenerate_triangles": 0,
         "boundary_edges": 0,
         "non_manifold_edges": 0,
         "signed_volume_mm3": 912.0
@@ -76,6 +79,7 @@
           83.018921,
           132.0
         ],
+        "degenerate_triangles": 0,
         "boundary_edges": 0,
         "non_manifold_edges": 0,
         "signed_volume_mm3": 71795.496715
@@ -93,6 +97,7 @@
           79.630463,
           78.0
         ],
+        "degenerate_triangles": 0,
         "boundary_edges": 0,
         "non_manifold_edges": 0,
         "signed_volume_mm3": 85808.423086

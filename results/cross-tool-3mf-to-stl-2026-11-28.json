@@ -1,0 +1,528 @@
+{
+  "date": "2026-11-28",
+  "platform": "macOS 26.5.1 arm64",
+  "encoding": "binary STL",
+  "fixture_sha256": {
+    "inch-box.3mf": "727d4ce3b99256a6319b18c094c556680d1badb57a9196c82a782ea4ad5072bd",
+    "open-box.3mf": "a87b56b1dca6eba03fe1cd7f2e294d6d54819869dc3b090f88afc5be450ddf37",
+    "required-extension.3mf": "909554e56c4296973740cbbea7bf668ba72e4ceb7bed9075303570382b34a10a",
+    "ripple-vase-set.3mf": "79bf3a7d508cec2996a8cd9b381427fb488f75249ea89d45fb8b718f1e76b78b",
+    "through-hole.3mf": "8c85ade44df0b20da581c02cd23368a7cf3fafb9daadd5cee375fa581208f899"
+  },
+  "tools": {
+    "3dconverter": {
+      "version": "Live converter, Chromium 151.0.7922.34",
+      "cases": [
+        {
+          "fixture": "inch-box.3mf",
+          "sha256": "727d4ce3b99256a6319b18c094c556680d1badb57a9196c82a782ea4ad5072bd",
+          "scope": "full build",
+          "status": "passed",
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              25.4,
+              12.7,
+              6.35
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 2048.382908
+          }
+        },
+        {
+          "fixture": "open-box.3mf",
+          "sha256": "a87b56b1dca6eba03fe1cd7f2e294d6d54819869dc3b090f88afc5be450ddf37",
+          "scope": "full build",
+          "status": "warning",
+          "stl": {
+            "triangles": 11,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 3,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": null
+          }
+        },
+        {
+          "fixture": "required-extension.3mf",
+          "sha256": "909554e56c4296973740cbbea7bf668ba72e4ceb7bed9075303570382b34a10a",
+          "scope": "full build",
+          "status": "no_stl",
+          "stl": null,
+          "converter_message": "This 3MF requires unsupported extensions: example (https://example.org/3mf/benchmark/unknown-extension). Export a plain mesh 3MF or STL from the original application."
+        },
+        {
+          "fixture": "through-hole.3mf",
+          "sha256": "8c85ade44df0b20da581c02cd23368a7cf3fafb9daadd5cee375fa581208f899",
+          "scope": "full build",
+          "status": "passed",
+          "stl": {
+            "triangles": 32,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 912.0
+          },
+          "converter_message": "Negative parts removed 48 mm³ of material."
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "sha256": "79bf3a7d508cec2996a8cd9b381427fb488f75249ea89d45fb8b718f1e76b78b",
+          "scope": "plate 1",
+          "status": "passed",
+          "stl": {
+            "triangles": 15744,
+            "dimensions_mm": [
+              83.018921,
+              83.018921,
+              132.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 71795.496715
+          }
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "sha256": "79bf3a7d508cec2996a8cd9b381427fb488f75249ea89d45fb8b718f1e76b78b",
+          "scope": "plate 2",
+          "status": "passed",
+          "stl": {
+            "triangles": 31488,
+            "dimensions_mm": [
+              177.630493,
+              79.630463,
+              78.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 85808.423086
+          }
+        }
+      ]
+    },
+    "blender": {
+      "version": "Blender 5.2.0 LTS + ThreeMF_io 2.7.3",
+      "cases": [
+        {
+          "fixture": "inch-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              25.4,
+              12.7,
+              6.35
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 2048.382908
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "open-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 11,
+            "dimensions_mm": [
+              11.999999,
+              9.999999,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 3,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": null
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "required-extension.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              11.999999,
+              9.999999,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 959.999775
+          },
+          "scope": "full build",
+          "status": "exported",
+          "tool_message": "3MF document requires unsupported extensions: example"
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 47232,
+            "dimensions_mm": [
+              388.524654,
+              83.018913,
+              131.999985
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 23616,
+            "signed_volume_mm3": null
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "through-hole.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 24,
+            "dimensions_mm": [
+              11.999999,
+              9.999999,
+              9.999999
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 1019.999757
+          },
+          "scope": "full build",
+          "status": "exported"
+        }
+      ]
+    },
+    "three": {
+      "version": "Three.js 0.185.1",
+      "cases": [
+        {
+          "fixture": "inch-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              1.0,
+              0.5,
+              0.25
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 0.125
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "open-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 11,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 3,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": null
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "required-extension.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 960.0
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 47232,
+            "dimensions_mm": [
+              434.524719,
+              83.018921,
+              132.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 157603.913665
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "through-hole.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 24,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              10.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 1020.0
+          },
+          "scope": "full build",
+          "status": "exported"
+        }
+      ]
+    },
+    "assimp": {
+      "version": "Assimp 6.0.6",
+      "cases": [
+        {
+          "fixture": "inch-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              1.0,
+              0.5,
+              0.25
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 0.125
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "open-box.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 11,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 3,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": null
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "required-extension.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 12,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              8.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 960.0
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 47232,
+            "dimensions_mm": [
+              434.524719,
+              83.018921,
+              132.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 157603.910645
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "through-hole.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 24,
+            "dimensions_mm": [
+              12.0,
+              10.0,
+              10.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 1020.0
+          },
+          "scope": "full build",
+          "status": "exported"
+        }
+      ]
+    },
+    "trimesh": {
+      "version": "trimesh 5.2.2",
+      "cases": [
+        {
+          "fixture": "inch-box.3mf",
+          "returncode": 1,
+          "stl": null,
+          "scope": "full build",
+          "status": "no_stl",
+          "tool_message": "StopIteration while looking for 3D/3dmodel.model"
+        },
+        {
+          "fixture": "open-box.3mf",
+          "returncode": 1,
+          "stl": null,
+          "scope": "full build",
+          "status": "no_stl",
+          "tool_message": "StopIteration while looking for 3D/3dmodel.model"
+        },
+        {
+          "fixture": "required-extension.3mf",
+          "returncode": 1,
+          "stl": null,
+          "scope": "full build",
+          "status": "no_stl",
+          "tool_message": "StopIteration while looking for 3D/3dmodel.model"
+        },
+        {
+          "fixture": "ripple-vase-set.3mf",
+          "returncode": 0,
+          "stl": {
+            "triangles": 47232,
+            "dimensions_mm": [
+              434.524719,
+              83.018921,
+              132.0
+            ],
+            "degenerate_triangles": 0,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "signed_volume_mm3": 157603.919801
+          },
+          "scope": "full build",
+          "status": "exported"
+        },
+        {
+          "fixture": "through-hole.3mf",
+          "returncode": 1,
+          "stl": null,
+          "scope": "full build",
+          "status": "no_stl",
+          "tool_message": "StopIteration while looking for 3D/3dmodel.model"
+        }
+      ]
+    }
+  },
+  "trimesh_conventional_root_diagnostic": {
+    "change": "Rename 3D/part.model to 3D/3dmodel.model and update the package relationship target.",
+    "cases": [
+      {
+        "fixture": "inch-box.3mf",
+        "modified_input_sha256": "004d94f3bb45d720c83e02a4aa8f88d320cb2e6fd49895653dca773d0d1a94ef",
+        "stl": {
+          "triangles": 12,
+          "dimensions_mm": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "signed_volume_mm3": 0.125
+        }
+      },
+      {
+        "fixture": "open-box.3mf",
+        "modified_input_sha256": "3089238300f3edbf6018c75855dcf16d11cda2635a4d117dd33ba67f5c1aaf0c",
+        "stl": {
+          "triangles": 11,
+          "dimensions_mm": [
+            12.0,
+            10.0,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "boundary_edges": 3,
+          "non_manifold_edges": 0,
+          "signed_volume_mm3": null
+        }
+      },
+      {
+        "fixture": "required-extension.3mf",
+        "modified_input_sha256": "2d9ad6e0e9e01b91cb585936dd33cd1c88788062c9a19eebbbcf9827013df4be",
+        "stl": {
+          "triangles": 12,
+          "dimensions_mm": [
+            12.0,
+            10.0,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "signed_volume_mm3": 960.0
+        }
+      },
+      {
+        "fixture": "through-hole.3mf",
+        "modified_input_sha256": "6e3d34ba53750510be0ab3632d15451123ece92d1da17437e3879459d25d2bee",
+        "stl": {
+          "triangles": 24,
+          "dimensions_mm": [
+            12.0,
+            10.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "signed_volume_mm3": 1020.0
+        }
+      }
+    ]
+  }
+}

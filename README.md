@@ -1,23 +1,28 @@
 # 3D Format Conversion Benchmarks
 
-Download 3MF fixtures and compare measured STL exports from 3D Converter. The first benchmark covers unit conversion, saved print plates, negative parts, and cases that returned warnings or stopped before export.
+Five downloadable 3MF fixtures show how different exporters handle units, open meshes, required extensions, slicer cuts, and saved print plates. The benchmark includes the commands and raw measurements so you can rerun the comparison.
 
-[Published 3MF to STL benchmark](https://3dconverter.org/blog/3mf-to-stl-benchmark) · [3MF to STL converter](https://3dconverter.org/convert/3mf-to-stl)
+[Download all five fixtures](https://github.com/Jeremyymxiao/3d-format-conversion-benchmarks/releases/download/v1.0.0/3mf-benchmark-fixtures-v1.0.0.zip) · [Published 3MF to STL benchmark](https://3dconverter.org/blog/3mf-to-stl-benchmark) · [3MF to STL converter](https://3dconverter.org/convert/3mf-to-stl)
+
+![STLs from the same through-hole fixture. 3D Converter preserves the hole and Three.js exports the cutter as a separate solid.](assets/3mf-to-stl-comparison.png)
 
 ## Bundled fixtures
 
-These six cases were run through the live converter on November 28, 2026, in Chromium 151. Each downloaded binary STL was reopened with the [STL inspector](scripts/inspect_stl.py).
+### Cross-tool results
 
-| Input | Export scope | Observed result |
-| --- | --- | --- |
-| [Inch box](fixtures/inch-box.3mf) | Full build | 12 triangles, 25.4 × 12.7 × 6.35 mm. |
-| [Open box](fixtures/open-box.3mf) | Full build | STL with a warning, 11 triangles and 3 boundary edges. |
-| [Required extension](fixtures/required-extension.3mf) | Full build | The converter stopped at an unknown required extension. |
-| [Through-hole block](fixtures/through-hole.3mf) | Full build | 32 triangles. The closed output measured 912 mm³, down from 960 mm³. |
-| [Ripple vase set](fixtures/ripple-vase-set.3mf) | Plate 1 | One tall vase, 15,744 triangles, 132 mm high. |
-| [Ripple vase set](fixtures/ripple-vase-set.3mf) | Plate 2 | Two bud vases, 31,488 triangles, 78 mm high. |
+Measured on November 28, 2026. Dimensions are the raw STL coordinate spans read as millimeters. The Blender run used a millimeter scene. Plate numbers indicate selected scopes in the web converter. The open-source runners exported the full build wherever import succeeded.
 
-The [browser results JSON](results/bundled-fixtures-2026-11-28.json) contains input SHA-256 hashes, the full Chromium version, and measurements from the downloads.
+| Input | What it tests | 3D Converter | Blender + ThreeMF_io | Three.js | Assimp | trimesh |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Inch box](fixtures/inch-box.3mf) | Convert `unit="inch"` to millimeters | 25.4 × 12.7 × 6.35 | 25.4 × 12.7 × 6.35 | 1 × 0.5 × 0.25 | 1 × 0.5 × 0.25 | Root model path error |
+| [Open box](fixtures/open-box.3mf) | Report an open boundary from a missing triangle | 11 triangles, 3 boundary edges, warning | 11 triangles, 3 boundary edges | 11 triangles, 3 boundary edges | 11 triangles, 3 boundary edges | Root model path error |
+| [Required extension](fixtures/required-extension.3mf) | Handle an unknown `requiredextensions` namespace | Rejected | Warned, exported STL | Exported STL | Exported STL | Root model path error |
+| [Through-hole block](fixtures/through-hole.3mf) | Subtract a cutter marked `negative_part` in slicer metadata | Through-hole, 32 triangles, 912 mm³ | Block + cutter, 24 triangles | Block + cutter, 24 triangles | Block + cutter, 24 triangles | Root model path error |
+| [Ripple vase set](fixtures/ripple-vase-set.3mf) | Select saved print plates and retain instance placement | Plate 1: 15,744 triangles. Plate 2: 31,488 triangles. | Full build, 47,232 triangles, 15,744 coincident facets | Full build, 47,232 triangles | Full build, 47,232 triangles | Full build, 47,232 triangles |
+
+The trimesh importer looked for `3D/3dmodel.model`. The four synthetic packages point to `3D/part.model` through their package relationship. A diagnostic rerun changed only the filename and relationship target. All four then exported. The inch box kept its raw coordinates, the required-extension case exported, and the hole stayed filled.
+
+Versions, settings, commands, fixture hashes, and downloaded STL measurements are available in the [method](METHOD.md) and [results JSON](results/cross-tool-3mf-to-stl-2026-11-28.json).
 
 ## Slicer and format compatibility
 
@@ -37,14 +42,29 @@ A pass means the converter reopened the STL and matched the triangle coordinates
 ## Repeat a case
 
 1. Download a bundled 3MF or use the `download_url` in the [historical case list](results/3mf-to-stl-v1.tsv). For a ZIP attachment, extract the 3MF whose SHA-256 matches the row.
-2. Choose the file in the [converter](https://3dconverter.org/convert/3mf-to-stl), select the listed export scope, and keep binary STL encoding. If offered **Export with missing cuts**, the historical engine result is **No STL**. Confirming that option produces a separate base-mesh export.
-3. Download the STL and inspect its triangle count, dimensions in millimeters, and edge counts. The inspector runs on Python 3 with the standard library.
+2. Choose the listed scope and binary STL encoding in the [web converter](https://3dconverter.org/convert/3mf-to-stl), or run a tool using the [reproduction commands](METHOD.md). A historical engine case that offers **Export with missing cuts** reached its recorded **No STL** outcome before confirmation.
+3. Read the downloaded mesh using Python 3. The inspector uses the standard library and counts a triangle as degenerate when its three stored vertices have zero area.
 
 ```sh
-python3 scripts/inspect_stl.py /path/to/download.stl
+python3 scripts/inspect_stl.py /path/to/through-hole-converted.stl
+```
+
+```json
+{
+  "triangles": 32,
+  "dimensions_mm": [12.0, 10.0, 8.0],
+  "degenerate_triangles": 0,
+  "boundary_edges": 0,
+  "non_manifold_edges": 0,
+  "signed_volume_mm3": 912.0
+}
 ```
 
 Regenerate the four synthetic inputs with `python3 scripts/generate_fixtures.py`. The ripple vase set is the original [example from 3D Converter](https://3dconverter.org/samples/ripple-vase-set.3mf).
+
+## Contributing
+
+If a 3MF fails or loses a feature, open an issue with a shareable sample, the application that created it, and the expected result. To add a conversion tool, open a pull request with its version, the exact command or settings, the fixture hash, and the inspector output.
 
 ## License
 
