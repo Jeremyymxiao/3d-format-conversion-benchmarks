@@ -20,7 +20,9 @@ Measured on November 28, 2026. Dimensions are the raw STL coordinate spans read 
 | [Through-hole block](fixtures/through-hole.3mf) | Subtract a cutter marked `negative_part` in slicer metadata | Through-hole, 32 triangles, 912 mm³ | Block + cutter, 24 triangles | Block + cutter, 24 triangles | Block + cutter, 24 triangles | Root model path error |
 | [Ripple vase set](fixtures/ripple-vase-set.3mf) | Select saved print plates and retain instance placement | Plate 1: 15,744 triangles. Plate 2: 31,488 triangles. | Full build, 47,232 triangles, 15,744 coincident facets | Full build, 47,232 triangles | Full build, 47,232 triangles | Full build, 47,232 triangles |
 
-The trimesh importer looked for `3D/3dmodel.model`. The four synthetic packages point to `3D/part.model` through their package relationship. A diagnostic rerun changed only the filename and relationship target. All four then exported. The inch box kept its raw coordinates, the required-extension case exported, and the hole stayed filled.
+These five fixtures target common mesh-to-STL edge cases. The [64-case benchmark](#slicer-and-format-compatibility) records other 3D Converter outcomes, including four 3MF Consortium positive cases that produced no STL and an OrcaSlicer cut blocked by collapsed triangles.
+
+The trimesh importer looked for `3D/3dmodel.model`. The four synthetic packages use the OPC StartPart relationship in `_rels/.rels` to locate `/3D/part.model`, a valid model part name under the [3MF Core packaging rules](https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md#chapter-2-parts-and-relationships). A diagnostic rerun changed only the filename and relationship target. All four then exported. The inch box kept its raw coordinates, the required-extension case exported, and the hole stayed filled.
 
 Versions, settings, commands, fixture hashes, and downloaded STL measurements are available in the [method](METHOD.md) and [results JSON](results/cross-tool-3mf-to-stl-2026-11-28.json).
 
